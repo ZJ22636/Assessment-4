@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: coordinator
+spec:
+  backoffLimit: 4
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: coordinator
+          image: hzz-app:1.0
+          command: ["python", "-u", "coordinator.py"]
+          env:
+            - name: FRACTION
+              value : "1.0"

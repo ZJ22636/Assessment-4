@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: worker
+spec:
+  parallelism: 4 #num worker running at once
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure #if crashes restart worker
+      containers:
+        - name: worker
+          image: hzz-app:1.0
+          imagePullPolicy: Never
+          command: ["python", "-u", "worker.py"]
+          resources:
+            requests: #what each worker needs
+              memory: "512Mi"
+              cpu: "250m" #quarter of a CPU core
+            
