@@ -1,0 +1,10 @@
+uproot==5.7.5
+awkward
+vector
+numpy
+matplotlib
+pika
+atlasopenmagic
+aiohttp
+requests
+pytest

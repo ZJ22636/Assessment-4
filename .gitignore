@@ -1,0 +1,5 @@
+results/
+__pycaches__/
+.pytest_cache/
+.vscode/
+.venv/

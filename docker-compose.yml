@@ -1,0 +1,38 @@
+#Start with:
+# docker compose up --build --scale worker=4
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+  
+  coordinator:
+    build: .
+    command: ["python", "-u", "coordinator.py"]
+    environment:
+      FRACTION: "1.0"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+  
+  worker:
+    build: .
+    command: ["python", "-u", "worker.py"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  aggregator:
+    build: .
+    command: ["python", "-u", "aggregator.py"]
+    volumes:
+      - ./results:/results
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
