@@ -18,5 +18,5 @@ spec:
       volumes:
         - name: results
           hostPath:
-            path: /run/desktop/mnt/host/c/Users/quinc/OneDrive/Gooning2026/Assessment 4/results
+            path: /run/desktop/mnt/host/c/Users/quinc/OneDrive/Gooning 2026/Assessment 4/results
             type: DirectoryOrCreate

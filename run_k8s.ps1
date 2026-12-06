@@ -1,11 +1,11 @@
 #Kubernetes version to run in one comman
 #Usage
-#-ExecutionPolicy Bypass -File .\run_k8s.ps1 -Workers 4
+#powershell -ExecutionPolicy Bypass -File .\run_k8s.ps1 -Workers 4
 
 param([int]$Workers = 4)
 
 #clear previous run
-kubectl delete -f k8s? --ignore-not-found
+kubectl delete -f k8s/ --ignore-not-found
 
 #build image
 docker build -t hzz-app:1.0 .
