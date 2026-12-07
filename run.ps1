@@ -1,4 +1,4 @@
-#So can run as one command on windows.
+#So can run as one command on windows. remove container after job is done
 #Builds, runs waits and shows results + clean up
 #Use:
 #   powershell -ExecutionPolicy Bypass -File run.ps1 -Workers4

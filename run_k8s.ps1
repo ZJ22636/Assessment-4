@@ -1,4 +1,4 @@
-#Kubernetes version to run in one comman
+#Kubernetes version to start run. remove container after job is done
 #Usage
 #powershell -ExecutionPolicy Bypass -File .\run_k8s.ps1 -Workers 4
 
