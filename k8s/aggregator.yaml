@@ -12,6 +12,9 @@ spec:
           image: hzz-app:1.0
           imagePullPolicy: Never
           command: ["python", "-u", "aggregator.py"]
+          env:
+            - name: PLATFORM
+              value: "kubernetes"
           volumeMounts:
             - name: results
               mountPath: /results

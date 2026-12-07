@@ -50,7 +50,7 @@ def collect_results(channel):
             break
         
     channel.cancel()
-    return totals, len(info["workers"]), time.time() - info["start_time"]
+    return totals, len(info["workers"]), time.time() - info["start_time"], info["errors"]
 
 
 def make_plot(totals, path):
@@ -89,7 +89,7 @@ def main():
     channel= connection.channel()
     declare_everything(channel)
     
-    totals, n_workers, seconds = collect_results(channel)
+    totals, n_workers, seconds, errors = collect_results(channel)
     
     #tell all workers shut down
     channel.basic_publish(exchange=Control_Exchange, routing_key="", 
@@ -97,10 +97,14 @@ def main():
     connection.close()
     
     make_plot(totals, f"{Output_Dir}/hzz_mass.png")
+    platform = os.environ.get("PLATFORM", "compose")
     print(f"Done: {n_workers} workers, {seconds:.1f}s, "
-          f"significance = {significance(totals):.2f}")
+          f"significance = {significance(totals):.2f}, failed files = {len(errors)}")
+    if errors:
+        print("WARNING: these files failed:", errors)
     with open(f"{Output_Dir}/timings.csv", "a") as f:
-        f.write(f"{n_workers},{seconds:.1f}\n")
+        f.write(f"{platform},{n_workers},{seconds:.1f},{len(errors)}\n")
+    
         
 if __name__ == "__main__":
     main()
