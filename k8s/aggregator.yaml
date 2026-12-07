@@ -14,7 +14,7 @@ spec:
           command: ["python", "-u", "aggregator.py"]
           env:
             - name: PLATFORM
-              value: "kubernetes"
+              value: "kubernetes" 
           volumeMounts:
             - name: results
               mountPath: /results
