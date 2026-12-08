@@ -14,7 +14,7 @@ Repo: https://github.com/ZJ22636/Assessment-4
 coordinator -> [tasks queue] -> N workers -> [results queue] -> aggregator -> results
 ```
 
-| Coordinator | `cooridnator.py` | Finds the 40 data files and queues one task per file | 
+| Coordinator | `coordinator.py` | Finds the 40 data files and queues one task per file | 
 
 | RabbitMQ | (official image) | Message broker holding the task and result queues | 
 
@@ -49,7 +49,7 @@ Must enable Kubernetes in Docker Desktop
 In `k8s/aggregator.yaml` must set the `hostPath` `path` to projects `results` folder
 Run: 
 ```
-pwershell -ExecutionPolicy Bypass -File run_k8s.ps1 -Workers 4
+powershell -ExecutionPolicy Bypass -File run_k8s.ps1 -Workers 4
 ```
 
 ---
@@ -60,15 +60,21 @@ Each run writes to the `results/` folder:
 - `hzz_mass.png` final 4 lepton invariant mass plot
 - `timings.csv` one line per run: `platform,workers,seconds,failed_files`
 
-Make the timing plot by running timings.png
+Set `FRACTION` to `"0.1"` in `docker-compose.yml` or `k8s/coordinator.yaml` for a quick test run.
+
+Make the timing plot for timings.png
+```
+python plot_timings.py
+```
 
 ---
 
 ## Tests
 
-The tests check event selection and that histograms from seperate workers add up to the single process result.
+The tests check event selection and that histograms from seperate workers add up to the single process result. Must install packages first to.
 
 ```
+pip install -r requirements.txt
 python -m pytest
 ```
 
