@@ -1,9 +1,8 @@
 #Collect and combine histogram for final plot and stop workers
-#Read results until every file is done, no faults as only report when finish 
-#succesfully, add histograms together to make final hist. Tell workers to stop
+#Read results until every file has reported success or failure
+#Add histograms together to make final hist. Tell workers to stop
 #and draw final histogram, print significance and record time
 
-import csv
 import json
 import os
 import time

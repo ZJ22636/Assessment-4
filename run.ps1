@@ -1,7 +1,7 @@
 #So can run as one command on windows. remove container after job is done
 #Builds, runs waits and shows results + clean up
 #Use:
-#   powershell -ExecutionPolicy Bypass -File run.ps1 -Workers4
+#   powershell -ExecutionPolicy Bypass -File run.ps1 -Workers 4
 
 param([int]$Workers = 4)
 docker compose down #clear from previous runs
