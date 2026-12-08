@@ -11,8 +11,9 @@ with open("results/timings.csv") as f:
 
 fig, ax = plt.subplots(figsize=(7, 4.5))
 for platform, points in runs.items():
-    points.sort()
-    ax.plot([w for w, s in points], [s for w, s in points], "o-", label=platform)
+    workers = sorted({w for w , s in points})
+    means= [sum(s for w2, s in points if w2 == w) / sum(1 for w2, s in points if w2 == w) for w in workers]
+    ax.plot(workers, means, marker="o", label=platform)
 ax.axhline(228, color="grey", linestyle="--", label="largest single file (228 s)")
 ax.set_xlabel("Number of workers")
 ax.set_ylabel("Run time [s]")
